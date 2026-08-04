@@ -13,8 +13,8 @@ services:
   - type: web
     name: eld-backend
     runtime: docker
-    dockerfilePath: ./eld-app/backend/Dockerfile
-    dockerContext: ./eld-app/backend
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
     plan: free
     healthCheckPath: /api/health/
     envVars:
@@ -61,8 +61,8 @@ services:
   - type: web
     name: eld-frontend
     runtime: static
-    buildCommand: "cd eld-app/frontend && npm install && npm run build"
-    staticPublishPath: ./eld-app/frontend/dist
+    buildCommand: "cd frontend && npm install && npm run build"
+    staticPublishPath: ./frontend/dist
     envVars:
       - key: VITE_API_BASE_URL
         sync: false # e.g. https://eld-backend.onrender.com/api
