@@ -1,0 +1,7 @@
+-r requirements.txt
+
+# Needed only when connecting to a real Postgres database (Docker Compose,
+# Neon/Supabase, or Render). Requires either a prebuilt wheel for your
+# Python version, or a local Postgres install (for pg_config) to build
+# from source.
+psycopg2-binary==2.9.9

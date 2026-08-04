@@ -41,6 +41,10 @@ services:
         value: https://router.project-osrm.org
       - key: NOMINATIM_BASE_URL
         value: https://nominatim.openstreetmap.org
+      # Get this from Google Cloud Console > APIs & Services > Credentials.
+      # Must match VITE_GOOGLE_CLIENT_ID on eld-frontend below.
+      - key: GOOGLE_OAUTH_CLIENT_ID
+        sync: false
       # Optional: set these to have an admin account auto-created on
       # startup, since free-tier Render has no Shell access to run
       # `create_admin` manually. Safe to leave set — subsequent deploys
@@ -66,6 +70,8 @@ services:
     envVars:
       - key: VITE_API_BASE_URL
         sync: false # e.g. https://eld-backend.onrender.com/api
+      - key: VITE_GOOGLE_CLIENT_ID
+        sync: false # same Client ID as eld-backend's GOOGLE_OAUTH_CLIENT_ID
     routes:
       - type: rewrite
         source: /*

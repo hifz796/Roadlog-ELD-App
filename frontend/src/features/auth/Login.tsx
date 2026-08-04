@@ -3,9 +3,10 @@ import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import { Button } from "../../components/ui/Button";
 import { Card, Field, Input } from "../../components/ui/Primitives";
+import GoogleSignInButton from "./GoogleSignInButton";
 
 export default function Login() {
-  const { login } = useAuth();
+  const { login, loginWithGoogle } = useAuth();
   const navigate = useNavigate();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -23,6 +24,16 @@ export default function Login() {
       setError(err instanceof Error ? err.message : "Login failed.");
     } finally {
       setBusy(false);
+    }
+  }
+
+  async function onGoogleCredential(credential: string) {
+    setError("");
+    try {
+      await loginWithGoogle(credential);
+      navigate("/", { replace: true });
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Google sign-in failed.");
     }
   }
 
@@ -58,6 +69,7 @@ export default function Login() {
               {busy ? "Signing in…" : "Sign in"}
             </Button>
           </form>
+          <GoogleSignInButton onCredential={onGoogleCredential} />
           <p className="text-sm text-navy/60 mt-6 text-center">
             New driver?{" "}
             <Link to="/signup" className="text-blue font-semibold hover:underline">

@@ -71,3 +71,15 @@ class RoleTokenObtainPairSerializer(TokenObtainPairSerializer):
         data = super().validate(attrs)
         data["user"] = UserSerializer(self.user).data
         return data
+
+
+def build_token_pair_for_user(user):
+    """Same token shape as password login, used for Google sign-in too."""
+    from rest_framework_simplejwt.tokens import RefreshToken
+
+    refresh = RoleTokenObtainPairSerializer.get_token(user)
+    return {
+        "refresh": str(refresh),
+        "access": str(refresh.access_token),
+        "user": UserSerializer(user).data,
+    }

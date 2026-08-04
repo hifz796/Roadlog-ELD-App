@@ -91,6 +91,8 @@ docker compose up --build
 cd backend
 python3 -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
+# only if you're connecting to real Postgres (skip this for SQLite):
+#   pip install -r requirements-postgres.txt
 cp .env.example .env
 # quick start without installing Postgres: add USE_SQLITE=True to .env
 python manage.py migrate

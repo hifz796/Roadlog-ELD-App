@@ -164,6 +164,10 @@ AVERAGE_DRIVING_SPEED_MPH = 55      # used as fallback if routing API omits dura
 OSRM_BASE_URL = config("OSRM_BASE_URL", default="https://router.project-osrm.org")
 NOMINATIM_BASE_URL = config("NOMINATIM_BASE_URL", default="https://nominatim.openstreetmap.org")
 
+# Google OAuth (Sign in with Google) — the ID-token audience must match
+# the OAuth Client ID configured in Google Cloud Console.
+GOOGLE_OAUTH_CLIENT_ID = config("GOOGLE_OAUTH_CLIENT_ID", default="")
+
 # --- Logging ---
 # LOG_LEVEL: DEBUG/INFO/WARNING/ERROR (default INFO)
 # LOG_FORMAT: "verbose" (human-readable, default) or "json" (for log aggregators)

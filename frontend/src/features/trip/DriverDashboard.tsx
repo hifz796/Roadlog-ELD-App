@@ -51,6 +51,9 @@ export default function DriverDashboard() {
               {trip.total_distance_miles.toFixed(0)} mi · {trip.total_drive_duration_hours?.toFixed(1)} h driving
             </span>
           )}
+          {trip.route_is_approximate && (
+            <Badge tone="amber">Approximate route — routing service unavailable</Badge>
+          )}
           <div className="ml-auto">
             <Button
               variant="secondary"

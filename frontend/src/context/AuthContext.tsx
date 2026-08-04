@@ -14,6 +14,7 @@ interface AuthContextValue {
   user: User | null;
   loading: boolean;
   login: (username: string, password: string) => Promise<void>;
+  loginWithGoogle: (credential: string) => Promise<void>;
   signup: (payload: SignupPayload) => Promise<void>;
   logout: () => void;
 }
@@ -51,6 +52,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }
 
+  async function loginWithGoogle(credential: string) {
+    try {
+      const { data } = await api.post("/auth/google/", { credential });
+      setTokens(data.access, data.refresh);
+      setUser(data.user);
+    } catch (err) {
+      throw new Error(extractErrorMessage(err));
+    }
+  }
+
   async function signup(payload: SignupPayload) {
     try {
       await api.post("/auth/signup/", { ...payload, role: "driver" });
@@ -66,7 +77,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, signup, logout }}>
+    <AuthContext.Provider value={{ user, loading, login, loginWithGoogle, signup, logout }}>
       {children}
     </AuthContext.Provider>
   );
